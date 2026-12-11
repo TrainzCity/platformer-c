@@ -3,21 +3,20 @@
  * @author alex <alex@alex-home>
  * @date   Fri Dec 11 10:35:00 2026
  * 
- * @brief  Графическая подсистема: тайлы, спрайты, скроллинг
+ * @brief  Графическая подсистема: тайловая сетка и скроллинг
  * 
  */
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "animation.h"
 #include "graphics.h"
 #include "backend.h"
+#include "windows.h"
 
 static image_t *atlas = NULL;
 static int tile_width = 0;
 static int tile_height = 0;
 static int tiles_in_row = 0;
-static sprite_t *first_sprite = NULL;
 
 /*
  * Экраны расположены сеткой 2x2: screens[0] - screen, screens[1] - screen1,
@@ -107,8 +106,17 @@ void set_scroll(int ofs_x, int ofs_y)
     scroll_y = ofs_y;
 }
 
-static void draw_tile(int tile, int x, int y)
+void get_tile_size(int *width, int *height)
 {
+    *width = tile_width;
+    *height = tile_height;
+}
+
+/** Рисует тайл из атласа в экранных пиксельных координатах. */
+void draw_tile(int tile, int x, int y)
+{
+    if (!atlas || tiles_in_row <= 0)
+        return;
     int part_x = (tile % tiles_in_row) * tile_width;
     int part_y = (tile / tiles_in_row) * tile_height;
     draw_part_image(atlas, part_x, part_y, tile_width, tile_height, x, y);
@@ -153,31 +161,7 @@ void draw_background()
 }
 
 /**
- * @brief Добавить спрайт в список, упорядоченный по координате z.
- * @param s спрайт
- * @param z координата z спрайта
- */
-static void add_sprite_to_list(sprite_t *s, int z)
-{
-    sprite_t *before = NULL;
-    sprite_t *after = first_sprite;
-    while (after && after->z <= z) {
-        before = after;
-        after = after->next;
-    }
-    s->prev = before;
-    s->next = after;
-    if (before)
-        before->next = s;
-    else
-        first_sprite = s;
-    if (after)
-        after->prev = s;
-}
-
-/**
- * @brief Cоздает и добавляет спрайт в список спрайтов,
- * упорядоченный по координате z.
+ * @brief Создает и добавляет спрайт в текущее окно.
  * @param im Указатель на изображение спрайта.
  * @param x Координата x спрайта.
  * @param y Координата y спрайта.
@@ -187,18 +171,19 @@ static void add_sprite_to_list(sprite_t *s, int z)
 sprite_t *add_sprite(image_t *im, int x, int y, int z)
 {
     sprite_t *s = malloc(sizeof(sprite_t));
+    if (!s)
+        return NULL;
     s->type = SPRITE;
     s->im = im;
     s->x = x;
     s->y = y;
     s->z = z;
-    add_sprite_to_list(s, z);
+    add_sprite_to_window(s);
     return s;
 }
 
 /**
- * @brief Cоздает и добавляет анимированный спрайт в список спрайтов,
- * упорядоченный по координате z.
+ * @brief Создает и добавляет анимированный спрайт в текущее окно.
  * @param a Указатель на анимацию.
  * @param x Координата x спрайта.
  * @param y Координата y спрайта.
@@ -208,12 +193,14 @@ sprite_t *add_sprite(image_t *im, int x, int y, int z)
 sprite_t *add_animation(animation_t *a, int x, int y, int z)
 {
     sprite_t *s = malloc(sizeof(sprite_t));
+    if (!s)
+        return NULL;
     s->type = ANIMATION;
     s->anim = a;
     s->x = x;
     s->y = y;
     s->z = z;
-    add_sprite_to_list(s, z);
+    add_sprite_to_window(s);
     return s;
 }
 
@@ -232,52 +219,11 @@ void move_sprite(sprite_t *s, int x, int y)
 }
 
 /**
- * @brief Удаляет спрайт из списка спрайтов и освобождает его память.
- * @param s Указатель на спрайт для удаления.
+ * @brief Отрисовывает кадр: сначала фон, затем окна со спрайтами.
  */
-void remove_sprite(sprite_t *s)
+void draw_screen(void)
 {
-    if (!s)
-        return;
-    if (s->prev)
-        s->prev->next = s->next;
-    else
-        first_sprite = s->next;
-    if (s->next)
-        s->next->prev = s->prev;
-    free(s);
-}
-
-/**
- * @brief Отрисовывает спрайты в порядке z. Спрайты вне окна не рисуются,
- */
-void draw_sprites()
-{
-    for (sprite_t *s = first_sprite; s; s = s->next) {
-	if (s->type == ANIMATION) {
-	    animation_t *anim = s->anim;
-	    if (anim->type == ANIM_IMAGE)
-		draw_animation(anim, s->x, s->y);
-	    else if (s->anim->type == ANIM_TILE) {
-		int *tiles = anim->tiles + anim->current_frame * anim->width * anim->height;
-		for (int y = s->y; y < s->y + anim->height; y++)
-		    for (int x = s->x; x < s->x + anim->width; x++)
-			draw_tile(*tiles++, x * tile_width, y * tile_height);
-	    }
-	    update_animation(anim);
-	} else {
-	    image_t *im = s->im;
-	    if (im && s->x < window_width && s->y < window_height && s->x + image_width(im) > 0 && s->y + image_height(im) > 0)
-		draw_image(im, s->x, s->y);
-	}
-    }
-}
-
-/**
- * @brief Отрисовывает всю графику: сначала фон, затем спрайты.
- */
-void draw_screen()
-{
+    clear_window();
     draw_background();
-    draw_sprites();
+    draw_windows();
 }

@@ -103,6 +103,12 @@ void draw_part_image(image_t *im, int part_x, int part_y, int part_w, int part_h
     SDL_RenderCopy(renderer, (SDL_Texture*)im->data, &part, &place);
 }
 
+void clear_window(void)
+{
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+}
+
 /** 
  * Установить область отсечения
  *
@@ -115,6 +121,11 @@ void set_clip_rect(int x, int y, int w, int h)
 {
     SDL_Rect clipRect = {x, y, w, h};
     SDL_RenderSetClipRect(renderer, &clipRect);
+}
+
+void reset_clip_rect(void)
+{
+    SDL_RenderSetClipRect(renderer, NULL);
 }
 
 /**

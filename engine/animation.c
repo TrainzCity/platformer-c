@@ -59,6 +59,7 @@ animation_t* create_animation(image_t **frames, int frame_count, int speed, int 
         return NULL;
     }
     memcpy(anim->frames, frames, sizeof(image_t*) * frame_count);
+    return anim;
 }
 
 /**
@@ -88,6 +89,7 @@ animation_t* create_tile_animation(int *tiles, int width, int height, int frame_
     memcpy(anim->tiles, tiles, sizeof(int) * total);
     anim->width = width;
     anim->height = height;
+    return anim;
     return anim;
 }
 

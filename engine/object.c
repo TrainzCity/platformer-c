@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "object.h"
+#include "windows.h"
 
  // Указатель на первый элемент списка (голову) и счетчик объектов
 object_t* head = NULL;
@@ -78,12 +79,17 @@ void object_set_state(object_t *o, int state)
 {
     if (!o)
         return;
-    if (o->sprite)
+    // Смена состояния сохраняет окно, которому принадлежит спрайт.
+    window_t *selected_window = get_current_window();
+    if (o->sprite) {
+        set_current_window(o->sprite->window);
         remove_sprite(o->sprite);
+    }
     o->sprite = NULL;
     o->state = get_state(state);
     if (o->state->animation)
         o->sprite = add_animation(o->state->animation, o->pos.x, o->pos.y, o->pos.z);
+    set_current_window(selected_window);
     if (o->state->first)
         o->state->first(o);
 }
