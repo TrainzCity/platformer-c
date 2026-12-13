@@ -8,9 +8,7 @@
  */
 
 #include <stdio.h>
-#include "animation.h"
-#include "object.h"
-#include "states.h"
+#include "engine.h"
 
 state_t states[MAX_STATES];
 

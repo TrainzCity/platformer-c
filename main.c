@@ -8,9 +8,6 @@
  */
 
 #include <stdio.h>
-#include "engine/backend.h"
-#include "engine/object.h"
-#include "engine/map.h"
 #include "engine/engine.h"
 #include "mont.h"
 #include "rooms.h"

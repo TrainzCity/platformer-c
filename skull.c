@@ -1,6 +1,6 @@
 #include <stdio.h>
+#include "engine/engine.h"
 #include "skull.h"
-#include "engine/backend.h"
 
 /**
  * @brief Внутренняя функция создания анимации черепа с выбором направления.

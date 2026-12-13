@@ -7,9 +7,8 @@
  * 
  */
 #include <stdlib.h>
+#include "engine/engine.h"
 #include "generator.h"
-#include "engine/animation.h"
-#include "engine/graphics.h"
 
 /** 
  * Создать движущуюся дорожку

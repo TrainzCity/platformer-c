@@ -1,7 +1,8 @@
-#include "rect.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include "collision.h"
+
 /**
  * @brief Создаёт фигуру и копирует в неё переданные прямоугольники
  *

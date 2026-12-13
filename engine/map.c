@@ -8,8 +8,7 @@
  */
 
 #include <stdlib.h>
-#include "object.h"
-#include "map.h"
+#include "engine.h"
 
 // создать карту на основе матрицы тайлов
 // матрица - одномерный массив, где все тайлы идут по строкам

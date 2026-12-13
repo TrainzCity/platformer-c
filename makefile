@@ -15,3 +15,6 @@ run: /tmp/platformer
 
 tags:
 	etags *.c *.h engine/*.c engine/*.h engine/audio/*.c engine/audio/*.h
+
+clean:
+	rm *.o engine/*.o engine/audio/*.o

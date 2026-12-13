@@ -4,11 +4,7 @@
  */
 
 #include <stdlib.h>
-#include "object.h"
-#include "map.h"
-#include "objects_list.h"
-#include "backend.h"
-#include "graphics.h"
+#include "engine.h"
 
 /// матрица мира: world_rows * world_cols указателей на карты
 map_t **maps = NULL;

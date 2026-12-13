@@ -1,9 +1,6 @@
 #include <stdio.h>
+#include "engine/engine.h"
 #include "spider.h"
-#include "engine/backend.h"
-#include "engine/animation.h"
-#include "engine/object.h"
-#include "engine/states.h"
 #include "mont.h"
 
 /** 

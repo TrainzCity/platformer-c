@@ -9,6 +9,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include "image.h"
 #include "animation.h"
 #include "graphics.h"
 #include "backend.h"

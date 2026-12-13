@@ -1,10 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "engine/backend.h"
-#include "engine/animation.h"
-#include "engine/graphics.h"
-#include "engine/object.h"
-#include "engine/states.h"
+#include "engine/engine.h"
 #include "mont.h"
 
 /// Максимальное число кадров в анимации игрока

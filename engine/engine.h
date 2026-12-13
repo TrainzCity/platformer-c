@@ -1,17 +1,16 @@
-/**
- * @file engine.h
- * @brief Главный модуль движка: мир из комнат, три системы координат.
- *
- * Системы координат:
- * - мировая: float, пиксели, (0, 0) - левый верхний угол матрицы комнат;
- * - комнатная: float, пиксели внутри комнаты, (0, 0) - левый верхний угол комнаты;
- * - экранная: int, пиксели окна, (0, 0) - левый верхний угол окна.
- *
- * Размер карты задается в тайлах, размер тайла - TILE_SIZE пикселей.
- */
-
 #ifndef ENGINE_H
 #define ENGINE_H
+
+#include "backend.h"
+#include "image.h"
+#include "animation.h"
+#include "graphics.h"
+#include "vec3.h"
+#include "object.h"
+#include "objects_list.h"
+#include "collision.h"
+#include "map.h"
+#include "audio/synth.h"
 
 void world_init(int rows, int cols);
 void set_map_size(int width, int height);

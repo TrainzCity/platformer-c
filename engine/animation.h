@@ -1,8 +1,6 @@
 #ifndef ANIMATION_H
 #define ANIMATION_H
 
-#include "image.h"
-
 enum {
     /// анимация кадров
     ANIM_IMAGE,

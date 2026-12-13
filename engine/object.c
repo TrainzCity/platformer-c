@@ -5,7 +5,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "object.h"
+#include "engine.h"
 
  // Указатель на первый элемент списка (голову) и счетчик объектов
 object_t* head = NULL;

@@ -8,7 +8,8 @@
   * @brief Функция создания вектора.
   * Заполняет структуру переданными значениями координат x, y, z.
   */
-vec3_t vec3_create(float x, float y, float z) {
+vec3_t vec3_create(int x, int y, int z)
+{
 	vec3_t v;
 	v.x = x;
 	v.y = y;
@@ -20,7 +21,8 @@ vec3_t vec3_create(float x, float y, float z) {
  * @brief Функция сложения векторов.
  * Складывает соответствующие компоненты двух векторов (v1 и v2).
  */
-vec3_t vec3_add(vec3_t v1, vec3_t v2) {
+vec3_t vec3_add(vec3_t v1, vec3_t v2)
+{
 	vec3_t result;
 	result.x = v1.x + v2.x;
 	result.y = v1.y + v2.y;
@@ -32,7 +34,8 @@ vec3_t vec3_add(vec3_t v1, vec3_t v2) {
  * @brief Функция умножения вектора на скаляр.
  * Умножает каждую компоненту вектора v на заданное число scalar.
  */
-vec3_t vec3_scalar(vec3_t v, float scalar) {
+vec3_t vec3_scalar(vec3_t v, float scalar)
+{
 	vec3_t result;
 	result.x = v.x * scalar;
 	result.y = v.y * scalar;
@@ -44,7 +47,8 @@ vec3_t vec3_scalar(vec3_t v, float scalar) {
  * @brief Функция разности векторов.
  * Вычитает из компонентов первого вектора (v1) компоненты второго вектора (v2).
  */
-vec3_t vec3_subtract(vec3_t v1, vec3_t v2) {
+vec3_t vec3_subtract(vec3_t v1, vec3_t v2)
+{
 	vec3_t result;
 	result.x = v1.x - v2.x;
 	result.y = v1.y - v2.y;

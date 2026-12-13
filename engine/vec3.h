@@ -5,9 +5,9 @@
 #ifndef VEC3_H
 #define VEC3_H
 typedef struct {
-	float x;// Координата вектора по оси X
-	float y;// Координата вектора по оси Y 
-	float z;// Координата вектора по оси Z 
+	int x;// Координата вектора по оси X
+	int y;// Координата вектора по оси Y 
+	int z;// Координата вектора по оси Z 
 } vec3_t;
 
 /**
@@ -17,7 +17,7 @@ typedef struct {
  * @param z Координата Z
  * @return Готовый вектор типа vec3_t
  */
-vec3_t vec3_create(float x, float y, float z);
+vec3_t vec3_create(int x, int y, int z);
 
 /**
  * @brief Сложение двух векторов.

@@ -8,8 +8,7 @@
  */
 
 #include <stdlib.h>
-#include "object.h"
-#include "objects_list.h"
+#include "engine.h"
 
 /*
  * create_object_list - создать пустой список объектов.
