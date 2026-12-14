@@ -448,6 +448,25 @@ x увеличивается на константу скорости. Если 
 При анализе непустых тайлов удобно использовать функцию: получить тайл по вектору, например, вниз по диагонали
 от игрока или от врага.
 
+Предметы
+--------
+
+Модуль items.c
+::
+
+   // зарегистрировать все состояния предметов
+   void init_items();
+   
+   // создать предметы (общий код через макрос)
+   // tx, ty - координаты в тайлах левого верхнего угла предмета
+   void create_blue_key(map_t *m, int tx, int ty);
+   void create_red_key(map_t *m, int tx, int ty);
+   void create_cyan_key(map_t *m, int tx, int ty);
+   void create_torch(map_t *m, int tx, int ty);
+   void create_sword(map_t *m, int tx, int ty);
+   void create_amulet(map_t *m, int tx, int ty);
+
+
 Инвентарь предметов
 -------------------
 
