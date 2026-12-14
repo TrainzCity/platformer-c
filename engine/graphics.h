@@ -34,4 +34,7 @@ void draw_screen();
 void move_sprite(sprite_t *s, int x, int y);
 void remove_sprite(sprite_t *s);
 
+extern int tile_width;
+extern int tile_height;
+
 #endif

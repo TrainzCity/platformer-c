@@ -20,4 +20,7 @@ void add_object(object_t *obj);
 void remove_object(object_t *obj);
 void engine_run();
 
+extern int map_width;
+extern int map_height;
+
 #endif // !ENGINE_H

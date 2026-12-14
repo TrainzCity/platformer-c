@@ -14,11 +14,11 @@
 #include "graphics.h"
 #include "backend.h"
 
-static image_t *atlas = NULL;
-static int tile_width = 0;
-static int tile_height = 0;
-static int tiles_in_row = 0;
-static sprite_t *first_sprite = NULL;
+image_t *atlas = NULL;
+int tile_width = 0;
+int tile_height = 0;
+int tiles_in_row = 0;
+sprite_t *first_sprite = NULL;
 
 /*
  * Экраны расположены сеткой 2x2: screens[0] - screen, screens[1] - screen1,
