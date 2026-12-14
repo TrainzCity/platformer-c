@@ -16,6 +16,8 @@
 #include "plat.h"
 #include "player.h"
 #include "spider.h"
+#include "snake.h"
+#include "items.h"
 
 #define TILE_SIZE 32 
 #define MAX_FLOOR 10
@@ -170,6 +172,11 @@ void key_released(char key)
     set_velocity(skull_obj, vec3_create(0, 0, 0));
 }
 
+#define ADD_OBJECT(state, x, y)\
+    add_object(create_object(vec3_create((x), (y), 1),	\
+			    vec3_create(0, 0, 0),\
+			     vec3_create(0, 0, 0), (state)));    
+
 int main(int argc, char *argv[]) 
 {
     create_window(1280, 800);
@@ -199,11 +206,21 @@ int main(int argc, char *argv[])
     if (!player_register_states())
 	printf("No player images\n");
     init_spider();
+    init_snake();
+    init_items();
     // объект с начальным состоянием (позиция, скорость, ускорение, id состояния)
     skull_obj = create_object(vec3_create(640, 480, 1), vec3_create(0, 0, 0), vec3_create(0, 0, 0),
-        SKULL_STAND);
+			      SKULL_STAND);
     player_obj = create_object(vec3_create(140, 140, 1), vec3_create(0, 0, 0), vec3_create(0, 0, 0),
-        PLAYER_STAND_RIGHT);
+			       PLAYER_STAND_RIGHT);
+    ADD_OBJECT(SNAKE_LEFT, 760, 520);
+    ADD_OBJECT(ITEM_BLUE_KEY, 100, 200);
+    ADD_OBJECT(ITEM_RED_KEY, 200, 200);
+    ADD_OBJECT(ITEM_CYAN_KEY, 300, 200);
+    ADD_OBJECT(ITEM_SWORD, 400, 200);
+    ADD_OBJECT(ITEM_TORCH, 500, 200);
+    ADD_OBJECT(ITEM_AMULET, 600, 200);
+    
     world_init(2, 2);
     set_map_size(SCREEN_COLS, SCREEN_ROWS);
     /*set_map(screen, 0, 0);
