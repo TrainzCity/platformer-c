@@ -25,10 +25,10 @@ typedef struct sprite_t
 sprite_t *add_sprite(image_t *im, int x, int y, int z);
 sprite_t *add_animation(animation_t *a, int x, int y, int z);
 void set_tiles(int w, int h, char *file_name);
-void set_screen(int **screen, int cols, int rows);
-void set_screen1(int **screen);
-void set_screen2(int **screen);
-void set_screen3(int **screen);
+void set_screen(int *screen, int cols, int rows);
+void set_screen1(int *screen);
+void set_screen2(int *screen);
+void set_screen3(int *screen);
 void set_scroll(int ofs_x, int ofs_y);
 void draw_screen();
 void move_sprite(sprite_t *s, int x, int y);

@@ -32,13 +32,14 @@ enum {
 #define SCREEN_ROWS 25
 #define SCREEN_COLS 40 
 
-void map_fill_tiles(int **map, int x, int y, int fill_width, int fill_height, int tile);
-void map_fill_chessorder(int **map,
+void map_set_tile(int *map, int y, int x, int tile);
+void map_fill_tiles(int *map, int x, int y, int fill_width, int fill_height, int tile);
+void map_fill_chessorder(int *map,
                          int x, int y, int fill_width, int fill_height,
                          int *tiles, int tile_count);
-void build_platform(int **map, int x, int y, int length);
-void build_rope(int **map, int x, int y, int length);
-void build_track(int **map, int x, int y, int length);
-void build_door(int **map, int x, int y, int length);
-void build_stairs(int **map, int x, int y, int length);
-void build_wall_stairs(int **map, int x, int y, int length);
+void build_platform(int *map, int x, int y, int length);
+void build_rope(int *map, int x, int y, int length);
+void build_track(int *map, int x, int y, int length);
+void build_door(int *map, int x, int y, int length);
+void build_stairs(int *map, int x, int y, int length);
+void build_wall_stairs(int *map, int x, int y, int length);

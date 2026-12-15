@@ -5,7 +5,7 @@
  *        (синяя комната: три этажа, две лестницы, канат, две двери, огонь внизу)
  * @param map Указатель на карту
  */
-void room_10_9(int** map)
+void room_10_9(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -56,7 +56,7 @@ void room_10_9(int** map)
  *        (синяя комната: перевернутая пирамида, уступы по бокам, огонь внизу)
  * @param map Указатель на карту
  */
-void room_10_10(int** map)
+void room_10_10(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -101,7 +101,7 @@ void room_10_10(int** map)
  *        (зеленая комната: лестница сверху, коридор, мост над огненной ямой)
  * @param map Указатель на карту
  */
-void room_10_17(int** map)
+void room_10_17(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };

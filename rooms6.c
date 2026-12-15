@@ -4,7 +4,7 @@
  * @brief Создает комнату 6.1 шестого уровня игры
  * @param map Указатель на карту
  */
-void room_6_1(int** map)
+void room_6_1(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_WALL);
@@ -17,7 +17,7 @@ void room_6_1(int** map)
  * @brief Создает комнату 6.3 шестого уровня игры
  * @param map Указатель на карту
  */
-void room_6_3(int** map)
+void room_6_3(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	int ground[] = { TILE_WALL, TILE_EMPTY };
@@ -57,7 +57,7 @@ void room_6_3(int** map)
  * @brief Создает комнату 6.8 шестого уровня игры
  * @param map Указатель на карту
  */
-void room_6_8(int** map)
+void room_6_8(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	int ground[] = { TILE_WALL, TILE_EMPTY };
@@ -98,7 +98,7 @@ void room_6_8(int** map)
  * @brief Создает комнату 6.10 шестого уровня игры
  * @param map Указатель на карту
  */
-void room_6_10(int** map)
+void room_6_10(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);

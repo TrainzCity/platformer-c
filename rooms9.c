@@ -1,7 +1,7 @@
 #include "rooms.h"
 #include "generator.h"
 
-void room_9_10(int **map) 
+void room_9_10(int *map) 
 {
     int tiles[] = { TILE_WALL, TILE_HALF_WALL };
     int fire_tiles[] = { TILE_FIRE_1, TILE_FIRE_2 };

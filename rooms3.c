@@ -6,7 +6,7 @@
  * @param width Ширина карты
  * @param height Высота карты
  */
-void room_3_1(int** map)
+void room_3_1(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
@@ -24,7 +24,7 @@ void room_3_1(int** map)
  * @param width Ширина карты
  * @param height Высота карты
  */
-void room_3_2(int** map)
+void room_3_2(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -98,7 +98,7 @@ void room_3_2(int** map)
  * @param width Ширина карты
  * @param height Высота карты
  */
-void room_3_3(int** map)
+void room_3_3(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
@@ -115,7 +115,7 @@ void room_3_3(int** map)
  * @param width Ширина карты
  * @param height Высота карты
  */
-void room_3_4(int** map)
+void room_3_4(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -174,7 +174,7 @@ void room_3_4(int** map)
  * @param width Ширина карты
  * @param height Высота карты
  */
-void room_3_5(int** map)
+void room_3_5(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);

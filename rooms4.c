@@ -7,7 +7,7 @@ static int ceiling[] = { TILE_WALL, TILE_HALF_WALL };
  * @brief Строит комнату 4-1 со ступенчатой кладкой и лестницей через пол.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_4_1(int **map)
+void room_4_1(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -36,7 +36,7 @@ void room_4_1(int **map)
  * @brief Строит коридор 4-2 с лестницей через потолок.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_4_2(int **map)
+void room_4_2(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -49,7 +49,7 @@ void room_4_2(int **map)
  * @brief Строит коридор 4-3 с участком сплошной кладки в потолке.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_4_3(int **map)
+void room_4_3(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -61,7 +61,7 @@ void room_4_3(int **map)
  * @brief Строит камеру 4-4 с двумя лестницами и несколькими полосами шипов.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_4_4(int **map)
+void room_4_4(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -123,7 +123,7 @@ void room_4_4(int **map)
  * @brief Строит комнату 4-5 с центральной лестницей через потолок и пол.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_4_5(int **map)
+void room_4_5(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);

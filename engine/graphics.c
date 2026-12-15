@@ -24,7 +24,7 @@ sprite_t *first_sprite = NULL;
  * Экраны расположены сеткой 2x2: screens[0] - screen, screens[1] - screen1,
  * screens[2] - screen2, screens[3] - screen3. Размер у всех одинаковый.
  */
-static int **screens[4] = {NULL, NULL, NULL, NULL};
+static int *screens[4] = {NULL, NULL, NULL, NULL};
 static int screen_cols = 0;
 static int screen_rows = 0;
 static int scroll_x = 0;
@@ -65,7 +65,7 @@ void set_tiles(int w, int h, char *file_name)
  * @param cols Количество столбцов в экране.
  * @param rows Количество строк в экране.
  */
-void set_screen(int **screen, int cols, int rows)
+void set_screen(int *screen, int cols, int rows)
 {
     screens[0] = screen;
     screen_cols = cols;
@@ -75,7 +75,7 @@ void set_screen(int **screen, int cols, int rows)
 /**
  * @brief Устанавливает экран справа от первого. Размер берется из set_screen.
  */
-void set_screen1(int **screen)
+void set_screen1(int *screen)
 {
     screens[1] = screen;
 }
@@ -83,7 +83,7 @@ void set_screen1(int **screen)
 /**
  * @brief Устанавливает экран под первым. Размер берется из set_screen.
  */
-void set_screen2(int **screen)
+void set_screen2(int *screen)
 {
     screens[2] = screen;
 }
@@ -91,7 +91,7 @@ void set_screen2(int **screen)
 /**
  * @brief Устанавливает экран по диагонали от первого. Размер берется из set_screen.
  */
-void set_screen3(int **screen)
+void set_screen3(int *screen)
 {
     screens[3] = screen;
 }
@@ -121,7 +121,7 @@ static void draw_tile(int tile, int x, int y)
  * первый видимый тайл - тот, в котором лежит левая (верхняя) граница окна,
  * последний - тот, в котором лежит правая (нижняя) граница.
  */
-static void draw_map(int **map, int x, int y)
+static void draw_map(int *map, int x, int y)
 {
     int map_w = screen_cols * tile_width;
     int map_h = screen_rows * tile_height;
@@ -137,7 +137,7 @@ static void draw_map(int **map, int x, int y)
         last_row = screen_rows - 1;
     for (int row = first_row; row <= last_row; row++)
         for (int col = first_col; col <= last_col; col++)
-            draw_tile(map[row][col], x + col * tile_width, y + row * tile_height);
+            draw_tile(map[row * screen_cols + col], x + col * tile_width, y + row * tile_height);
 }
 
 /**

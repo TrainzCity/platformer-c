@@ -30,8 +30,10 @@ object_t* skull_obj;
 int cur_floor = 0;
 /// Текущая комната
 int cur_room = 0;
-int* screen[SCREEN_ROWS];          // массив указателей на строки карты
-typedef void (*map_func)(int**);
+/// экран
+int* screen[SCREEN_ROWS * SCREEN_COLS];
+
+typedef void (*map_func)(int *);
 /// Указатели на функции генерирующие комнату по номерам
 map_func all_rooms[MAX_FLOOR][MAX_ROOM] = {
     {room_1_1},
@@ -45,35 +47,6 @@ map_func all_rooms[MAX_FLOOR][MAX_ROOM] = {
     { [9] = room_9_10},
     { [8] = room_10_9, [9] = room_10_10, [16] = room_10_17 },
 };
-
-/**
- * @brief Проверяет имеется ли в указанном расположении 
- * героя внутри спрайта стена
- * @param map указатель на массив карты
- * @param cols количество колонок
- * @param rows количество столбцов
- * @param x координата спрайта
- * @param y координата спрайта
- * @param w ширина спрайта
- * @param h высота спрайта
- * @return int 1 если в указанном месте стена, 0 если свободно
- */
-int is_tile_under_sprite(int **map, int cols, int rows, int x, int y, int w, int h, int tile) 
-{
-    int left   = x / TILE_SIZE;
-    int right  = (x + w - 1) / TILE_SIZE;
-    int top    = y / TILE_SIZE;
-    int bottom = (y + h - 1) / TILE_SIZE;
-    for (int r = top; r <= bottom; r++) {
-        for (int c = left; c <= right; c++) {
-            if (r < 0 || r >= rows || c < 0 || c >= cols)
-                return 1;
-            if (map[r][c] == tile)
-                return 1; 
-        }
-    }
-    return 0;
-}
 
 // Функции, которые выполняются один раз при переходе в состояние
 void skull_left_first(object_t *obj)
@@ -181,11 +154,6 @@ int main(int argc, char *argv[])
 {
     create_window(1280, 800);
     set_tiles(TILE_SIZE, TILE_SIZE, "images/atlas1.png");
-
-    int map[SCREEN_ROWS][SCREEN_COLS]; // двумерный массив для карты
-    for (int row = 0; row < SCREEN_ROWS; row++) {
-        screen[row] = map[row];
-    }
     room_1_1(screen);
     set_screen(screen, SCREEN_COLS, SCREEN_ROWS);
 

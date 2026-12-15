@@ -4,7 +4,7 @@
  * @brief Создает вторую комнату седьмого уровня игры
  * @param map Указатель на карту
  */
-void room_7_2(int** map)
+void room_7_2(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
@@ -49,7 +49,7 @@ void room_7_2(int** map)
  * @brief Создает третью комнату седьмого уровня игры
  * @param map Указатель на карту
  */
-void room_7_3(int** map)
+void room_7_3(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -96,7 +96,7 @@ void room_7_3(int** map)
  * @brief Создает четвертую комнату седьмого уровня игры
  * @param map Указатель на карту
  */
-void room_7_4(int** map)
+void room_7_4(int *map)
 {
 	room_7_3(map);
 }
@@ -105,7 +105,7 @@ void room_7_4(int** map)
  * @brief Создает десятую комнату седьмого уровня игры
  * @param map Указатель на карту
  */
-void room_7_10(int** map)
+void room_7_10(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -152,7 +152,7 @@ void room_7_10(int** map)
  * @brief Создает тринадцатую комнату седьмого уровня игры
  * @param map Указатель на карту
  */
-void room_7_13(int** map)
+void room_7_13(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);

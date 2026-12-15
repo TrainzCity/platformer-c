@@ -21,11 +21,11 @@ enum {
  * @param width Ширина участка в тайлах.
  * @param phase Неотрицательный сдвиг узора от начала участка.
  */
-static void fill_flames(int **map, int x, int y, int width, int phase)
+static void fill_flames(int *map, int x, int y, int width, int phase)
 {
     const int tiles[] = { TILE_FIRE_1, TILE_FIRE_2, TILE_FIRE_3, TILE_FIRE_4 };
     for (int col = 0; col < width; col++)
-        map[y][x + col] = tiles[(col + phase) % 4];
+	map_set_tile(map, y, x + col, tiles[(col + phase) % 4]);
 }
 
 /**
@@ -37,13 +37,13 @@ static void fill_flames(int **map, int x, int y, int width, int phase)
  * @param width Ширина участка в тайлах.
  * @param phase Неотрицательный сдвиг узора относительно столбца карты.
  */
-static void fill_lava(int **map, int x, int y, int width, int phase)
+static void fill_lava(int *map, int x, int y, int width, int phase)
 {
     const int tiles[] = {
         TILE_LAVA_BRICK_1, TILE_LAVA_BRICK_2, TILE_LAVA_BRICK_1, TILE_LAVA, TILE_LAVA_BRICK_3,
     };
     for (int col = x; col < x + width; col++)
-        map[y][col] = tiles[(col + phase) % 5];
+	map_set_tile(map, y, col, tiles[(col + phase) % 5]);
 }
 
 /**
@@ -53,11 +53,11 @@ static void fill_lava(int **map, int x, int y, int width, int phase)
  * @param x Начальный столбец участка.
  * @param y Строка участка.
  */
-static void build_short_track(int **map, int x, int y)
+static void build_short_track(int *map, int x, int y)
 {
-    map[y][x] = TILE_TRACK_START_2;
+    map_set_tile(map, y, x, TILE_TRACK_START_2);
     map_fill_tiles(map, x + 1, y, 5, 1, TILE_TRACK_2);
-    map[y][x + 6] = TILE_TRACK_END_2;
+    map_set_tile(map, y, x, TILE_TRACK_END_2);
 }
 
 static int ceiling[] = { TILE_WALL, TILE_HALF_WALL };
@@ -66,7 +66,7 @@ static int ceiling[] = { TILE_WALL, TILE_HALF_WALL };
  * @brief Строит комнату 5-1 со ступенчатыми стенами, шипами и участками огня.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_5_1(int **map)
+void room_5_1(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -135,11 +135,11 @@ void room_5_1(int **map)
     fill_flames(map, 14, 13, 1, 2);
     int flames[] = { TILE_FIRE_3, TILE_FIRE_4, TILE_FIRE_2, TILE_FIRE_1 };
     map_fill_chessorder(map, 6, 14, 8, 1, flames, 4);
-    map[12][16] = TILE_LAVA_BRICK_1;
-    map[12][17] = TILE_LAVA;
-    map[13][15] = TILE_LAVA_BRICK_1;
-    map[13][16] = TILE_LAVA;
-    map[13][17] = TILE_LAVA_BRICK_3;
+    map_set_tile(map, 12, 16, TILE_LAVA_BRICK_1);
+    map_set_tile(map, 12, 17, TILE_LAVA);
+    map_set_tile(map, 13, 15, TILE_LAVA_BRICK_1);
+    map_set_tile(map, 13, 16, TILE_LAVA);
+    map_set_tile(map, 13, 17, TILE_LAVA_BRICK_3);
     int upper_lava[] = { TILE_LAVA_BRICK_1, TILE_LAVA, TILE_LAVA_BRICK_3, TILE_LAVA };
     map_fill_chessorder(map, 14, 14, 4, 1, upper_lava, 4);
     int lava[] = {
@@ -153,8 +153,8 @@ void room_5_1(int **map)
         int x = pits[i];
         int y = i == 0 || i == 3 ? 21 : 22;
         fill_flames(map, x, y, 2, 2);
-        map[y + 1][x] = TILE_LAVA_BRICK_1;
-        map[y + 1][x + 1] = TILE_LAVA;
+        map_set_tile(map, y + 1, x, TILE_LAVA_BRICK_1);
+        map_set_tile(map, y + 1, x + 1, TILE_LAVA);
     }
 }
 
@@ -162,7 +162,7 @@ void room_5_1(int **map)
  * @brief Строит комнату 5-4 с платформой над углублением с лавой.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_5_4(int **map)
+void room_5_4(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -208,7 +208,7 @@ void room_5_4(int **map)
  * @brief Строит комнату 5-6 с тремя ярусами шипов над лавой.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_5_6(int **map)
+void room_5_6(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -253,7 +253,7 @@ void room_5_6(int **map)
  * @brief Строит комнату 5-7 с центральными лестницами и участками огня внизу.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_5_7(int **map)
+void room_5_7(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -308,7 +308,7 @@ void room_5_7(int **map)
  * @brief Строит комнату 5-8 с боковыми пролётами и двумя участками лавы.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_5_8(int **map)
+void room_5_8(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);

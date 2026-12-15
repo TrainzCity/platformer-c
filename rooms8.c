@@ -4,7 +4,7 @@
  * @brief Создает вторую комнату девятого уровня игры
  * @param map Указатель на карту
  */
-void room_8_2(int **map)
+void room_8_2(int *map)
 {
     int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 
