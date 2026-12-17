@@ -1,3 +1,24 @@
+/// Типы объектов
+enum {
+    PLAYER_ID,		/// Игрок
+    SKULL_ID,		/// Череп
+    SPIDER_ID,		/// Паук
+    SNAKE_ID,		/// Змея
+    LASER_DOORS_ID,	/// Лазерные двери
+    JEWEL_ID,		/// Драгоценность
+    CONV_ID,		/// Конвеер
+    RED_DOOR_ID,       	/// Красная дверь
+    BLUE_DOOR_ID,       /// Синия дверь
+    CYAN_DOOR_ID,       /// Голубая дверь
+    RED_KEY_ID,		/// Красный ключ
+    BLUE_KEY_ID,        /// Синий ключ
+    CYAN_KEY_ID,        /// голубой ключ
+    SWORD_ID,		/// Меч
+    TORCH_ID,		/// Факел
+    AMULET_ID,		/// Амулет
+    NUM_OBJECTS
+};
+
 /// Идентификаторы состояний всех объектов.
 enum {
     /// Состояния игрока

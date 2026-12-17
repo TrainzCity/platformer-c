@@ -7,29 +7,25 @@
 #include <stdlib.h>
 #include "engine.h"
 
- // Указатель на первый элемент списка (голову) и счетчик объектов
-object_t* head = NULL;
-
 /**
  * Функция добавления нового игрового объекта в начало двусвязного списка.
  * Выделяет память под объект, задаёт физические параметры, назначает
  * начальное состояние и создаёт спрайт с его анимацией.
  *
- * @param pos начальные координаты объекта
- * @param v начальная скорость объекта
- * @param a начальное ускорение объекта
+ * @param type тип объекта
  * @param state_id идентификатор начального состояния объекта
  * @return указатель на созданный объект или NULL при ошибке выделения памяти
  */
-object_t* create_object(vec3_t pos, vec3_t v, vec3_t a, int state_id) 
+object_t* create_object(int type, vec3_t pos, int state_id)
 {
     object_t* new_obj = (object_t*)malloc(sizeof(object_t));
     if (new_obj == NULL) 
         return NULL;
 
+    new_obj->type = type;
     new_obj->pos = pos;
-    new_obj->v = v;
-    new_obj->a = a;
+    new_obj->v = vec3_create(0, 0, 0);
+    new_obj->a = vec3_create(0, 0, 0);
 
     // Начальное состояние и спрайт с его анимацией
     new_obj->state = get_state(state_id);
@@ -103,4 +99,18 @@ void object_update(object_t *o)
         move_sprite(o->sprite, o->pos.x, o->pos.y);
     if (o->state && o->state->update)
         o->state->update(o);
+}
+
+/**
+ * Удаляет объект и освобождает память
+ *
+ * @param obj указатель на игровой объект
+ */
+
+void delete_object(object_t *obj)
+{
+    if (!obj)
+        return;
+    remove_sprite(obj->sprite);
+    free(obj);
 }

@@ -31,7 +31,7 @@ int cur_floor = 0;
 /// Текущая комната
 int cur_room = 0;
 /// экран
-int* screen[SCREEN_ROWS * SCREEN_COLS];
+int screen[SCREEN_ROWS * SCREEN_COLS];
 
 typedef void (*map_func)(int *);
 /// Указатели на функции генерирующие комнату по номерам
@@ -145,10 +145,7 @@ void key_released(char key)
     set_velocity(skull_obj, vec3_create(0, 0, 0));
 }
 
-#define ADD_OBJECT(state, x, y)\
-    add_object(create_object(vec3_create((x), (y), 1),	\
-			    vec3_create(0, 0, 0),\
-			     vec3_create(0, 0, 0), (state)));    
+#define ADD_OBJECT(id, state, x, y) add_object(create_object(id, vec3_create((x), (y), 1), (state)));    
 
 int main(int argc, char *argv[]) 
 {
@@ -177,17 +174,15 @@ int main(int argc, char *argv[])
     init_snake();
     init_items();
     // объект с начальным состоянием (позиция, скорость, ускорение, id состояния)
-    skull_obj = create_object(vec3_create(640, 480, 1), vec3_create(0, 0, 0), vec3_create(0, 0, 0),
-			      SKULL_STAND);
-    player_obj = create_object(vec3_create(140, 140, 1), vec3_create(0, 0, 0), vec3_create(0, 0, 0),
-			       PLAYER_STAND_RIGHT);
-    ADD_OBJECT(SNAKE_LEFT, 760, 520);
-    ADD_OBJECT(ITEM_BLUE_KEY, 100, 200);
-    ADD_OBJECT(ITEM_RED_KEY, 200, 200);
-    ADD_OBJECT(ITEM_CYAN_KEY, 300, 200);
-    ADD_OBJECT(ITEM_SWORD, 400, 200);
-    ADD_OBJECT(ITEM_TORCH, 500, 200);
-    ADD_OBJECT(ITEM_AMULET, 600, 200);
+    skull_obj = create_object(SKULL_ID, vec3_create(640, 480, 1), SKULL_STAND);
+    player_obj = create_object(PLAYER_ID, vec3_create(140, 140, 1), PLAYER_STAND_RIGHT);
+    ADD_OBJECT(SNAKE_ID, SNAKE_LEFT, 760, 520);
+    ADD_OBJECT(BLUE_KEY_ID, ITEM_BLUE_KEY, 100, 200);
+    ADD_OBJECT(RED_KEY_ID, ITEM_RED_KEY, 200, 200);
+    ADD_OBJECT(CYAN_KEY_ID, ITEM_CYAN_KEY, 300, 200);
+    ADD_OBJECT(SWORD_ID, ITEM_SWORD, 400, 200);
+    ADD_OBJECT(TORCH_ID, ITEM_TORCH, 500, 200);
+    ADD_OBJECT(AMULET_ID, ITEM_AMULET, 600, 200);
     
     world_init(2, 2);
     set_map_size(SCREEN_COLS, SCREEN_ROWS);
@@ -196,7 +191,9 @@ int main(int argc, char *argv[])
     set_map(screen, 1, 0);
     set_map(screen, 1, 1);*/
     add_object(skull_obj);
-    add_object(create_object(vec3_create(840, 140, 1), vec3_create(0, SKULL_SPEED, 0), vec3_create(0, 0, 0), SPIDER_HORIZ));
+    object_t *spider = create_object(SPIDER_ID, vec3_create(840, 140, 1), SPIDER_HORIZ);
+    set_velocity(spider, vec3_create(0, SKULL_SPEED, 0));
+    add_object(spider);
     set_key_down(key_pressed);
     set_key_up(key_released);
     create_track(9, 29, SCREEN_ROWS - 5);
