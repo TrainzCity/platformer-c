@@ -8,3 +8,6 @@ libengine.a: $(ENGINE)
 
 libengine.so: $(ENGINE)
 	gcc -shared -o $@ $^ $(LDFALGS)
+
+test_forms: forms.o tests/forms.o
+	gcc $^ -o /tmp/test_forms && /tmp/test_forms
