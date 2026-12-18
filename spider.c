@@ -10,16 +10,16 @@
  */
 animation_t *spider_animation()
 {
-    image_t *frames[8];
+    image_t *frames[2];
     char path[64];
 
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 2; i++) {
         snprintf(path, sizeof(path), "images/spider/spider_%d.png", i);
         frames[i] = load_image(path);
         if (!frames[i])
             return NULL;
     }
-    return create_animation(frames, 8, 6, 1);
+    return create_animation(frames, 2, 6, 1);
 }
 
 /** 
