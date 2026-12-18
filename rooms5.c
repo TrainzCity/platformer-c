@@ -1,17 +1,6 @@
 #include "generator.h"
 #include "rooms.h"
 
-// Номера дополнительных тайлов в images/atlas5.png.
-enum {
-    TILE_BRIDGE = TILE_LADDER_TOP_RIGHT + 1,
-    TILE_FIRE_3,
-    TILE_FIRE_4,
-    TILE_LAVA_BRICK_1,
-    TILE_LAVA_BRICK_2,
-    TILE_LAVA,
-    TILE_LAVA_BRICK_3,
-};
-
 /**
  * @brief Заполняет участок строки повтором из четырёх тайлов пламени.
  * Участок должен целиком помещаться в матрице.
@@ -74,9 +63,9 @@ void room_5_1(int *map)
     map_fill_tiles(map, 19, 4, 2, 1, TILE_WALL);
     map_fill_tiles(map, 21, 4, 19, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 9, 4, 10, 1, TILE_HALF_WALL);
-    build_wall_stairs(map, 3, 14, 6);
-    build_wall_stairs(map, 19, 22, SCREEN_ROWS - 22);
-    build_wall_stairs(map, 23, 9, 5);
+    build_stairs(map, 3, 14, 6);
+    build_stairs(map, 19, 22, SCREEN_ROWS - 22);
+    build_stairs(map, 23, 9, 5);
     map_fill_tiles(map, 0, 5, 5, 4, TILE_WALL);
     map_fill_tiles(map, 5, 5, 2, 2, TILE_WALL);
     map_fill_tiles(map, 7, 5, 1, 1, TILE_WALL);
@@ -264,7 +253,7 @@ void room_5_7(int *map)
     map_fill_tiles(map, 9, 4, 7, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 0, 4, 6, 1, TILE_HALF_WALL);
     build_stairs(map, 19, 0, 9);
-    build_wall_stairs(map, 19, 18, SCREEN_ROWS - 18);
+    build_stairs(map, 19, 18, SCREEN_ROWS - 18);
     map_fill_tiles(map, 0, 9, 3, SCREEN_ROWS - 9, TILE_WALL);
     map_fill_tiles(map, 3, 9, 2, 2, TILE_WALL);
     map_fill_tiles(map, 5, 9, 1, 1, TILE_WALL);
@@ -314,10 +303,10 @@ void room_5_8(int *map)
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
     map_fill_tiles(map, 0, 4, 19, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 21, 4, 19, 1, TILE_HALF_WALL);
-    build_wall_stairs(map, 7, 9, 5);
+    build_stairs(map, 7, 9, 5);
     build_stairs(map, 19, 0, 9);
-    build_wall_stairs(map, 19, 19, SCREEN_ROWS - 19);
-    build_wall_stairs(map, 31, 9, 5);
+    build_stairs(map, 19, 19, SCREEN_ROWS - 19);
+    build_stairs(map, 31, 9, 5);
     map_fill_tiles(map, 0, 9, 1, 10, TILE_WALL);
     map_fill_tiles(map, 1, 9, 6, 1, TILE_WALL);
     map_fill_tiles(map, 33, 9, 6, 1, TILE_WALL);

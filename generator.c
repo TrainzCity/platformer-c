@@ -115,26 +115,14 @@ void build_door(int *map, int x, int y, int length)
  * @param y Координата Y двери
  * @param length Высота лестницы
  */
-void build_stairs(int *map, int x, int y, int length) 
+void build_stairs(int *map, int x, int y, int length)
 {
     if (length <= 0)
         return;
     map_fill_tiles(map, x, y, 1, length, TILE_LADDER_LEFT);
     map_fill_tiles(map, x + 1, y, 1, length, TILE_LADDER_RIGHT);
-}
-
-/**
- * @brief Строит лестницу с верхней парой тайлов для стыка с кладкой.
- * @param map Указатель на матрицу тайлов.
- * @param x Столбец левой половины лестницы.
- * @param y Строка верхней ступени.
- * @param length Высота в тайлах. При length <= 0 карта не меняется.
- */
-void build_wall_stairs(int *map, int x, int y, int length)
-{
-    if (length <= 0)
-        return;
-    build_stairs(map, x, y, length);
-    map_fill_tiles(map, x, y, 1, 1, TILE_LADDER_TOP_LEFT);
-    map_fill_tiles(map, x + 1, y, 1, 1, TILE_LADDER_TOP_RIGHT);
+    if (y > 0) {
+        map_fill_tiles(map, x, y, 1, 1, TILE_LADDER_TOP_LEFT);
+        map_fill_tiles(map, x + 1, y, 1, 1, TILE_LADDER_TOP_RIGHT);
+    }
 }

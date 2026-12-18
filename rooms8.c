@@ -25,7 +25,7 @@ void room_8_2(int *map)
     map_fill_tiles(map, 0, 10, 15, 4, TILE_WALL);
     map_fill_tiles(map, 25, 10, 15, 4, TILE_WALL);
 
-    build_stairs(map, 15, 9, 5);
+    build_stairs(map, 16, 9, 5);
     build_stairs(map, 22, 9, 5);
 
     map_fill_tiles(map, 0, 14,

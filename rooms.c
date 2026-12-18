@@ -35,15 +35,11 @@ void room_1_1(int *map)
  */
 void room_2_1(int *map)
 {
-    int tiles[] = { TILE_WALL, TILE_HALF_WALL };
-    map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
-    map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
-    map_fill_chessorder(map, 16, 4, 24, 1, tiles, 2);
-    map_fill_tiles(map, 0, 0, 16, SCREEN_ROWS, TILE_WALL);
-    map_fill_tiles(map, 16, 9, 2, 16, TILE_WALL);
-    map_fill_tiles(map, 16, 9, SCREEN_COLS - 16, 1, TILE_WALL);
-    map_fill_tiles(map, 20, 9, SCREEN_COLS - 20, SCREEN_ROWS - 9, TILE_WALL);
-    build_stairs(map, 18, 9, SCREEN_ROWS - 9);
+    int tiles[] = { TILE_HALF_WALL, TILE_WALL };
+    map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_WALL);
+    map_fill_tiles(map, 17, 5, SCREEN_COLS - 17, 4, TILE_EMPTY);
+    map_fill_chessorder(map, 17, 4, SCREEN_COLS - 17, 1, tiles, 2);
+    build_stairs(map, 19, 9, SCREEN_ROWS - 9);
 }
 
 /**
@@ -52,63 +48,67 @@ void room_2_1(int *map)
  */
 void room_2_2(int *map)
 {
-    int tiles[] = { TILE_FIRE_1, TILE_FIRE_2 };
+    int fire[] = { TILE_FIRE_4, TILE_FIRE_1, TILE_FIRE_2, TILE_FIRE_3 };
+    int lava[] = { TILE_LAVA_BRICK_3, TILE_LAVA_BRICK_1, TILE_LAVA_BRICK_2,
+                   TILE_LAVA_BRICK_1, TILE_LAVA };
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
-    map_fill_tiles(map, 0, 0, 19, 1, TILE_WALL);
-    map_fill_tiles(map, 0, 1, 18, 1, TILE_WALL);
-    map_fill_tiles(map, 0, 2, 17, 1, TILE_WALL);
-    map_fill_tiles(map, 0, 3, 16, 1, TILE_WALL);
-    map_fill_tiles(map, 0, 4, 15, 1, TILE_WALL);
-    map_fill_tiles(map, 11, 5, 4, 1, TILE_WALL);
-    map_fill_tiles(map, 20, 0, 21, 1, TILE_WALL);
-    map_fill_tiles(map, 21, 1, 20, 1, TILE_WALL);
-    map_fill_tiles(map, 22, 2, 19, 1, TILE_WALL);
-    map_fill_tiles(map, 23, 3, 18, 1, TILE_WALL);
-    map_fill_tiles(map, 24, 4, 17, 1, TILE_WALL);
-    map_fill_tiles(map, 24, 5, 4, 1, TILE_WALL);
-    map_fill_tiles(map, 18, 1, 1, 1, TILE_COL_RIGHT);
-    map_fill_tiles(map, 15, 4, 1, 1, TILE_COL_RIGHT);
-    map_fill_tiles(map, 21, 2, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 23, 4, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 0, 9, 15, 1, TILE_WALL);
-    map_fill_tiles(map, 0, 10, 14, 4, TILE_WALL);
-    map_fill_tiles(map, 0, 14, 13, 1, TILE_WALL);
-    map_fill_tiles(map, 0, 15, 12, 1, TILE_WALL);
+
+    for (int y = 0; y < 5; y++) {
+        map_fill_tiles(map, 0, y, 20 - y, 1, TILE_WALL);
+        map_fill_tiles(map, 21 + y, y, SCREEN_COLS - 21 - y, 1, TILE_WALL);
+    }
+    map_fill_tiles(map, 12, 5, 4, 1, TILE_WALL);
+    map_fill_tiles(map, 25, 5, 4, 1, TILE_WALL);
+    map_fill_tiles(map, 19, 1, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 16, 4, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 22, 2, 1, 1, TILE_COL_LEFT);
+    map_fill_tiles(map, 24, 4, 1, 1, TILE_COL_LEFT);
+    map_fill_tiles(map, 0, 4, 4, 1, TILE_HALF_WALL);
+    map_fill_tiles(map, 5, 4, 7, 1, TILE_HALF_WALL);
+    map_fill_tiles(map, 29, 4, 7, 1, TILE_HALF_WALL);
+    map_fill_tiles(map, 37, 4, 3, 1, TILE_HALF_WALL);
+    map_fill_tiles(map, 20, 0, 1, 6, TILE_ROPE);
+    build_door(map, 4, 5, 4);
+    build_door(map, 36, 5, 4);
+
+    map_fill_tiles(map, 0, 9, 16, 1, TILE_WALL);
+    map_fill_tiles(map, 0, 10, 15, 4, TILE_WALL);
+    map_fill_tiles(map, 0, 14, 14, 1, TILE_WALL);
+    map_fill_tiles(map, 0, 15, 13, 1, TILE_WALL);
     map_fill_tiles(map, 2, 11, 8, 4, TILE_EMPTY);
+    map_fill_tiles(map, 2, 11, 1, 1, TILE_COL_RIGHT);
     map_fill_tiles(map, 0, 16, 5, 1, TILE_WALL);
+    map_fill_tiles(map, 10, 16, 2, 1, TILE_WALL);
     map_fill_tiles(map, 0, 17, 6, 1, TILE_WALL);
     map_fill_tiles(map, 0, 18, 7, 5, TILE_WALL);
     map_fill_tiles(map, 0, 23, 12, 1, TILE_WALL);
-    map_fill_tiles(map, 0, 24, SCREEN_COLS, 1, TILE_WALL);
-    map_fill_tiles(map, 11, 22, 2, 1, TILE_WALL);
-    map_fill_tiles(map, 12, 21, 2, 1, TILE_WALL);
-    map_fill_tiles(map, 13, 20, SCREEN_COLS - 13, 1, TILE_WALL);
-    map_fill_tiles(map, 17, 9, 4, 1, TILE_WALL);
-    map_fill_tiles(map, 23, 9, SCREEN_COLS - 23, 1, TILE_WALL);
-    map_fill_tiles(map, 25, 10, 2, 1, TILE_WALL);
-    map_fill_tiles(map, 26, 10, 1, 7, TILE_WALL);
+
+    map_fill_tiles(map, 18, 9, 4, 1, TILE_WALL);
+    map_fill_tiles(map, 24, 9, SCREEN_COLS - 24, 1, TILE_WALL);
+    map_fill_tiles(map, 26, 10, 2, 1, TILE_WALL);
+    map_fill_tiles(map, 27, 11, 1, 6, TILE_WALL);
+    map_fill_tiles(map, 28, 10, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 26, 11, 1, 1, TILE_COL_LEFT);
     map_fill_tiles(map, 37, 10, 3, 2, TILE_WALL);
     map_fill_tiles(map, 33, 12, 7, 9, TILE_WALL);
-    map_fill_tiles(map, 27, 21, 13, 1, TILE_WALL);
-    map_fill_tiles(map, 28, 22, 12, 1, TILE_WALL);
-    map_fill_tiles(map, 29, 23, 11, 1, TILE_WALL);
+
+    map_fill_tiles(map, 13, 20, SCREEN_COLS - 13, 1, TILE_WALL);
+    map_fill_tiles(map, 12, 21, 2, 1, TILE_WALL);
+    map_fill_tiles(map, 11, 22, 2, 1, TILE_WALL);
+    map_fill_tiles(map, 28, 21, 12, 1, TILE_WALL);
+    map_fill_tiles(map, 29, 22, 11, 1, TILE_WALL);
+    map_fill_tiles(map, 30, 23, 10, 1, TILE_WALL);
+    map_fill_tiles(map, 0, 24, SCREEN_COLS, 1, TILE_WALL);
+    map_fill_chessorder(map, 15, 22, 11, 1, fire, 4);
+    map_fill_chessorder(map, 13, 23, 2, 1, fire, 4);
+    map_fill_tiles(map, 15, 23, 1, 1, TILE_LAVA);
+    map_fill_chessorder(map, 16, 23, 10, 1, lava, 5);
+    map_fill_chessorder(map, 26, 23, 2, 1, fire + 1, 2);
 
     build_stairs(map, 7, 15, 8);
-    build_stairs(map, 18, 9, 8);
+    build_stairs(map, 19, 9, 8);
     build_stairs(map, 30, 9, 11);
-
-    map_fill_tiles(map, 2, 11, 1, 1, TILE_COL_RIGHT);
-    map_fill_tiles(map, 27, 10, 1, 1, TILE_COL_RIGHT);
-    map_fill_tiles(map, 25, 11, 1, 1, TILE_COL_LEFT);
-
-    build_track(map, 15, 17, 8);
-    map_fill_tiles(map, 19, 0, 1, 6, TILE_ROPE);
-
-    map_fill_tiles(map, 27, 10, 1, 1, TILE_COL_RIGHT);
-    map_fill_chessorder(map, 13, 23, 15, 1, tiles, 2);
-    map_fill_chessorder(map, 15, 22, 11, 1, tiles, 2);
-    build_door(map, 4, 5, 4);
-    build_door(map, 35, 5, 4);
+    build_track(map, 16, 17, 8);
 }
 
 /**
@@ -130,14 +130,16 @@ void room_2_3(int *map)
     map_fill_tiles(map, 34, 10, SCREEN_COLS - 34, 2, TILE_WALL);
     map_fill_tiles(map, 33, 12, SCREEN_COLS - 33, 1, TILE_WALL);
     map_fill_tiles(map, 32, 13, SCREEN_COLS - 32, 1, TILE_WALL);
-    map_fill_tiles(map, 0, 9, 26, 1, TILE_WALL);
+    map_fill_tiles(map, 0, 9, 10, 1, TILE_WALL);
+    map_fill_tiles(map, 10, 9, 16, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 0, 10, 9, 1, TILE_WALL);
     map_fill_tiles(map, 0, 11, 8, 1, TILE_WALL);
     map_fill_tiles(map, 0, 12, 7, 6, TILE_WALL);
     map_fill_tiles(map, 0, 18, 8, 1, TILE_WALL);
     map_fill_tiles(map, 0, 19, 9, 1, TILE_WALL);
     map_fill_tiles(map, 0, 20, SCREEN_COLS, 5, TILE_WALL);
-    map_fill_tiles(map, 11, 14, SCREEN_COLS - 10, 1, TILE_WALL);
+    map_fill_tiles(map, 11, 14, 19, 1, TILE_HALF_WALL);
+    map_fill_tiles(map, 30, 14, 10, 1, TILE_WALL);
     map_fill_tiles(map, 31, 15, SCREEN_COLS - 31, 1, TILE_WALL);
     map_fill_tiles(map, 32, 16, SCREEN_COLS - 32, 1, TILE_WALL);
     map_fill_tiles(map, 33, 17, SCREEN_COLS - 33, 1, TILE_WALL);
@@ -152,7 +154,7 @@ void room_2_3(int *map)
     map_fill_tiles(map, 31, 16, 1, 1, TILE_COL_LEFT);
     map_fill_tiles(map, 32, 17, 1, 1, TILE_COL_LEFT);
 
-    build_stairs(map, 19, 9, 5);
+    build_stairs(map, 20, 9, 5);
     build_stairs(map, 12, 14, 6);
-    build_stairs(map, 20, 20, 5);
+    build_stairs(map, 19, 20, 5);
 }
