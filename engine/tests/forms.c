@@ -1,12 +1,6 @@
 #include <stdio.h>
 #include "../forms.h"
 
-#define ASSERT(c) \
-    if (c) \
-        printf("OK\n"); \
-    else \
-        printf("fail\n");
-
 //проверка создания пустой формы
 void test_create_form_empty()
 {

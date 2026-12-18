@@ -102,19 +102,18 @@ void add_object(object_t *obj)
 }
 
 /** 
- * Удалить объект из мира
+ * Пометить объект мира на удаление после обхода списка.
  *
  * @param obj объект
  */
 void remove_object(object_t *obj)
 {
     list_remove_object(objects, obj);
-    if (obj->sprite != NULL) 
-	remove_sprite(obj->sprite);
 }
 
 /**
- * Функция обновления всех объектов игрового мира за один кадр.
+ * Обновляет объекты игрового мира за один кадр.
+ * После обхода удаляет помеченные объекты и их спрайты.
  */
 void world_update() 
 {
@@ -124,6 +123,7 @@ void world_update()
         object_update(current);
         current = current->next;
     }
+    list_remove_objects(objects);
 }
 
 /** 

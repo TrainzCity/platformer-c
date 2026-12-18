@@ -40,14 +40,6 @@ void map_free(map_t *map)
 {
     if (map == NULL)
         return;
-
-    // list_free не удаляет спрайты, поэтому удаляем их сами
-    object_t *obj = map->objects->head;
-    while (obj != NULL) {
-        if (obj->sprite != NULL)
-            remove_sprite(obj->sprite);
-        obj = obj->next;
-    }
     list_free(map->objects);
     free(map->tiles);
     free(map);
@@ -66,7 +58,7 @@ void map_add_object(map_t *map, object_t *obj)
 }
 
 /**
- * @brief Удаляет объект из карты вместе со спрайтом, память объекта освобождается.
+ * @brief Помечает объект карты на удаление после обхода списка.
  * @param map Карта.
  * @param obj Объект.
  */
@@ -75,16 +67,11 @@ void map_remove_object(map_t *map, object_t *obj)
     if (map == NULL || obj == NULL)
         return;
 
-    // спрайт удаляем до list_remove_object, потому что он освобождает объект
-    if (obj->sprite != NULL) {
-        remove_sprite(obj->sprite);
-        obj->sprite = NULL;
-    }
     list_remove_object(map->objects, obj);
 }
 
 /**
- * @brief Обновляет состояние всех объектов карты за один кадр.
+ * @brief Обновляет объекты карты за один кадр и после обхода удаляет помеченные объекты.
  * @param map Карта.
  */
 void map_update(map_t *map)
@@ -96,6 +83,7 @@ void map_update(map_t *map)
         object_update(obj);
         obj = obj->next;
     }
+    list_remove_objects(map->objects);
 }
 
 /**

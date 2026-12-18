@@ -8,11 +8,11 @@
 #include "engine.h"
 
 /**
- * Функция добавления нового игрового объекта в начало двусвязного списка.
- * Выделяет память под объект, задаёт физические параметры, назначает
+ * Создаёт игровой объект. Задаёт физические параметры, назначает
  * начальное состояние и создаёт спрайт с его анимацией.
  *
  * @param type тип объекта
+ * @param pos начальное положение объекта
  * @param state_id идентификатор начального состояния объекта
  * @return указатель на созданный объект или NULL при ошибке выделения памяти
  */
@@ -28,6 +28,7 @@ object_t* create_object(int type, vec3_t pos, int state_id)
     new_obj->a = vec3_create(0, 0, 0);
 
     // Начальное состояние и спрайт с его анимацией
+    new_obj->current_state = state_id;
     new_obj->state = get_state(state_id);
     new_obj->sprite = NULL;
     if (new_obj->state != NULL && new_obj->state->animation != NULL) 
@@ -66,18 +67,23 @@ void set_accel(object_t* o, vec3_t a)
  * Функция установки нового состояния игрового объекта.
  * Удаляет текущий спрайт объекта, назначает новое состояние,
  * создаёт спрайт с анимацией нового состояния и вызывает функцию first.
+ * Помеченный на удаление объект сохраняет метку.
  *
  * @param o указатель на игровой объект
- * @param state указатель на новое состояние
+ * @param state идентификатор нового состояния
  */
 void object_set_state(object_t *o, int state)
 {
-    if (!o)
+    if (!o || o->current_state == -1)
+        return;
+    state_t *next = get_state(state);
+    if (next == NULL)
         return;
     if (o->sprite)
         remove_sprite(o->sprite);
     o->sprite = NULL;
-    o->state = get_state(state);
+    o->current_state = state;
+    o->state = next;
     if (o->state->animation)
         o->sprite = add_animation(o->state->animation, o->pos.x, o->pos.y, o->pos.z);
     if (o->state->first)
@@ -86,6 +92,7 @@ void object_set_state(object_t *o, int state)
 
 /**
  * Функция обновления состояния игрового объекта за один кадр.
+ * Объект с меткой удаления пропускается.
  * Пересчитывает скорость и координаты объекта, обновляет позицию спрайта, 
  * а также вызывает функцию update текущего состояния.
  *
@@ -93,6 +100,8 @@ void object_set_state(object_t *o, int state)
  */
 void object_update(object_t *o)
 {
+    if (o->current_state == -1)
+        return;
     o->v = vec3_add(o->v, o->a);
     o->pos = vec3_add(o->pos, o->v);
     if (o->sprite)

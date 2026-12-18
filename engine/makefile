@@ -9,5 +9,10 @@ libengine.a: $(ENGINE)
 libengine.so: $(ENGINE)
 	gcc -shared -o $@ $^ $(LDFALGS)
 
+# модульное тестирование форм
 test_forms: forms.o tests/forms.o
 	gcc $^ -o /tmp/test_forms && /tmp/test_forms
+
+# модульное тестирование списка объектов
+test_objects_list: objects_list.o tests/objects_list.o
+	gcc $^ -o /tmp/test_objects_list && /tmp/test_objects_list
