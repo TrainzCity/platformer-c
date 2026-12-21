@@ -64,6 +64,22 @@ void skull_stand_first(object_t *obj)
     set_velocity(obj, vec3_create(0, 0, 0));
 }
 
+/**
+ * Функция смены карты: печатает номер этажа и загружает его тайлы
+ *
+ * @param old бывшая карта
+ * @param cur новая карта
+ */
+void change_map(map_t *old, map_t *cur)
+{
+    char buf[30];
+    int floor = skull_obj->pos.y / (SCREEN_ROWS * TILE_SIZE) + 1;
+
+    printf("map changed, floor %d\n", floor);
+    sprintf(buf, "images/atlas%d.png", floor);
+    set_tiles(TILE_SIZE, TILE_SIZE, buf);
+}
+
 /** 
  * Установить экран на текущий этаж
  */
@@ -145,6 +161,22 @@ void key_released(char key)
     set_velocity(skull_obj, vec3_create(0, 0, 0));
 }
 
+void init_all_rooms()
+{
+    int tiles[SCREEN_ROWS * SCREEN_COLS];
+    map_func f;
+    world_init(MAX_ROOM, MAX_FLOOR);
+    set_map_size(SCREEN_COLS, SCREEN_ROWS);
+    for (int floor = 0; floor < MAX_FLOOR; floor++)
+	for (int room = 0; room < MAX_ROOM; room++) {
+	    f = all_rooms[floor][room];
+	    if (f) {
+		f(tiles);
+		set_map(create_map(tiles), floor, room);
+	    }
+	}
+}
+
 #define ADD_OBJECT(id, state, x, y) add_object(create_object(id, vec3_create((x), (y), 1), (state)));    
 
 int main(int argc, char *argv[]) 
@@ -183,13 +215,8 @@ int main(int argc, char *argv[])
     ADD_OBJECT(SWORD_ID, ITEM_SWORD, 400, 200);
     ADD_OBJECT(TORCH_ID, ITEM_TORCH, 500, 200);
     ADD_OBJECT(AMULET_ID, ITEM_AMULET, 600, 200);
-    
-    world_init(2, 2);
-    set_map_size(SCREEN_COLS, SCREEN_ROWS);
-    /*set_map(screen, 0, 0);
-    set_map(screen, 0, 1);
-    set_map(screen, 1, 0);
-    set_map(screen, 1, 1);*/
+
+    init_all_rooms();
     add_object(skull_obj);
     object_t *spider = create_object(SPIDER_ID, vec3_create(840, 140, 1), SPIDER_HORIZ);
     set_velocity(spider, vec3_create(0, SKULL_SPEED, 0));
@@ -198,7 +225,8 @@ int main(int argc, char *argv[])
     set_key_up(key_released);
     create_track(9, 29, SCREEN_ROWS - 5);
     create_platform(9, 3, SCREEN_ROWS - 5);
-    //set_player_obj(skull_obj);
+    set_onchange_map(change_map);
+    set_player_object(skull_obj);
     engine_run();
     destroy_animation(state_left_anim);
     destroy_animation(state_right_anim);
