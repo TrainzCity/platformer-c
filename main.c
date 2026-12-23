@@ -20,9 +20,6 @@
 #include "items.h"
 #include "lives.h"
 
-#define TILE_SIZE 32 
-#define MAX_FLOOR 10
-#define MAX_ROOM 20
 /// Объект игрока
 object_t* player_obj;
 /// Череп
@@ -34,7 +31,7 @@ int cur_room = 0;
 /// экран
 int screen[SCREEN_ROWS * SCREEN_COLS];
 
-typedef void (*map_func)(int *);
+typedef map_t * (*map_func)(int *);
 /// Указатели на функции генерирующие комнату по номерам
 map_func all_rooms[MAX_FLOOR][MAX_ROOM] = {
     {room_1_1},
@@ -179,8 +176,8 @@ void init_all_rooms()
 	for (int room = 0; room < MAX_ROOM; room++) {
 	    f = all_rooms[floor][room];
 	    if (f) {
-		f(tiles);
-		set_map(create_map(tiles), floor, room);
+		//		f(tiles);
+		set_map(f(tiles), floor, room);
 	    }
 	}
 }
@@ -194,26 +191,13 @@ int main(int argc, char *argv[])
     room_1_1(screen);
     set_screen(screen, SCREEN_COLS, SCREEN_ROWS);
 
-    animation_t* skull_left_anim = skull_left();
-    animation_t* skull_right_anim = skull_right();
-    sprite_t* skull_left_sprite = add_animation(skull_left_anim, 280, 584, 1);
-    sprite_t* skull_right_sprite = add_animation(skull_right_anim, 360, 584, 1);
-
-    // регистрация состояний: id, анимация, функция при входе, функция каждый кадр
-    image_t* stand_frames[1] = { load_image("images/skull/skull_0.png") };
-    animation_t* state_left_anim = skull_left();
-    animation_t* state_right_anim = skull_right();
-    animation_t* state_stand_anim = create_animation(stand_frames, 1, 6, 1);
-
-    register_state(SKULL_LEFT, state_left_anim, skull_left_first, NULL);
-    register_state(SKULL_RIGHT, state_right_anim, skull_right_first, NULL);
-    register_state(SKULL_STAND, state_stand_anim, skull_stand_first, NULL);
     if (!player_register_states())
 	printf("No player images\n");
     init_spider();
     init_snake();
     init_items();
     init_lives();
+    init_skulls();
     printf("lives: %d\n", lives_count());
     // объект с начальным состоянием (позиция, скорость, ускорение, id состояния)
     skull_obj = create_object(SKULL_ID, vec3_create(640, 480, 1), SKULL_STAND);
@@ -233,18 +217,9 @@ int main(int argc, char *argv[])
     add_object(spider);
     set_key_down(key_pressed);
     set_key_up(key_released);
-    create_track(9, 29, SCREEN_ROWS - 5);
-    create_platform(9, 3, SCREEN_ROWS - 5);
     set_onchange_map(change_map);
     set_player_object(skull_obj);
     engine_run();
-    destroy_animation(state_left_anim);
-    destroy_animation(state_right_anim);
-    destroy_animation(state_stand_anim);
-    remove_sprite(skull_left_sprite);
-    destroy_animation(skull_left_anim);
-    remove_sprite(skull_right_sprite);
-    destroy_animation(skull_right_anim);
     return 0;
 }
 

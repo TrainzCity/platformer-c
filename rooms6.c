@@ -1,23 +1,24 @@
+#include "engine/engine.h"
 #include "generator.h"
 
 /**
  * @brief Создает комнату 6.1 шестого уровня игры
  * @param map Указатель на карту
  */
-void room_6_1(int *map)
+map_t *room_6_1(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_WALL);
 	map_fill_tiles(map, 16, 5, 8, 4, TILE_EMPTY);
 	map_fill_chessorder(map, 16, 4, 8, 1, tiles, 2);
 	build_stairs(map, 19, 9, SCREEN_ROWS - 9);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Создает комнату 6.3 шестого уровня игры
  * @param map Указатель на карту
  */
-void room_6_3(int *map)
+map_t *room_6_3(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	int ground[] = { TILE_WALL, TILE_EMPTY };
@@ -51,13 +52,13 @@ void room_6_3(int *map)
 	map_fill_tiles(map, 30, 16, 1, 1, TILE_HALF_WALL);
 	map_fill_tiles(map, 10, 17, 1, 1, TILE_HALF_WALL);
 	map_fill_tiles(map, 30, 17, 1, 1, TILE_HALF_WALL);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Создает комнату 6.8 шестого уровня игры
  * @param map Указатель на карту
  */
-void room_6_8(int *map)
+map_t *room_6_8(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	int ground[] = { TILE_WALL, TILE_EMPTY };
@@ -92,13 +93,13 @@ void room_6_8(int *map)
 	map_fill_tiles(map, 30, 16, 1, 1, TILE_HALF_WALL);
 	map_fill_tiles(map, 10, 17, 1, 1, TILE_HALF_WALL);
 	map_fill_tiles(map, 30, 17, 1, 1, TILE_HALF_WALL);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Создает комнату 6.10 шестого уровня игры
  * @param map Указатель на карту
  */
-void room_6_10(int *map)
+map_t *room_6_10(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
@@ -141,4 +142,4 @@ void room_6_10(int *map)
 	map_fill_tiles(map, 11, 19, 1, 4, TILE_WALL);
 	map_fill_tiles(map, 27, 19, 1, 4, TILE_WALL);
 	build_stairs(map, 19, 23, 2);
-}
+map_t *m = create_map(map); return m; }

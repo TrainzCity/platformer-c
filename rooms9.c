@@ -1,7 +1,8 @@
+#include "engine/engine.h"
 #include "rooms.h"
 #include "generator.h"
 
-void room_9_10(int *map) 
+map_t *room_9_10(int *map) 
 {
     int tiles[] = { TILE_WALL, TILE_HALF_WALL };
     int fire_tiles[] = { TILE_FIRE_1, TILE_FIRE_2 };
@@ -17,6 +18,8 @@ void room_9_10(int *map)
     map_fill_chessorder(map, 4, 11, 14, 3, fire_tiles, 2);
     map_fill_chessorder(map, 22, 11, 14, 3, fire_tiles, 2); 
     map_fill_tiles(map, 0, 14, SCREEN_COLS, SCREEN_ROWS - 14, TILE_WALL);
+    map_t *m = create_map(map);
+    return m;
 }
 
 

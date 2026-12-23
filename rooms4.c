@@ -1,3 +1,4 @@
+#include "engine/engine.h"
 #include "generator.h"
 #include "rooms.h"
 
@@ -7,7 +8,7 @@ static int ceiling[] = { TILE_WALL, TILE_HALF_WALL };
  * @brief Строит комнату 4-1 со ступенчатой кладкой и лестницей через пол.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_4_1(int *map)
+map_t *room_4_1(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -30,38 +31,38 @@ void room_4_1(int *map)
     map_fill_tiles(map, 11, 13, 1, 1, TILE_COL_RIGHT);
     map_fill_tiles(map, 12, 14, 1, 1, TILE_COL_RIGHT);
     map_fill_tiles(map, 21, 18, 1, 1, TILE_COL_RIGHT);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Строит коридор 4-2 с лестницей через потолок.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_4_2(int *map)
+map_t *room_4_2(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
     map_fill_chessorder(map, 0, 4, SCREEN_COLS, 1, ceiling, 2);
     build_stairs(map, 19, 0, 9);
     map_fill_tiles(map, 0, 9, SCREEN_COLS, SCREEN_ROWS - 9, TILE_WALL);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Строит коридор 4-3 с участком сплошной кладки в потолке.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_4_3(int *map)
+map_t *room_4_3(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
     map_fill_chessorder(map, 0, 4, SCREEN_COLS, 1, ceiling, 2);
     map_fill_tiles(map, 0, 9, SCREEN_COLS, SCREEN_ROWS - 9, TILE_WALL);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Строит камеру 4-4 с двумя лестницами и несколькими полосами шипов.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_4_4(int *map)
+map_t *room_4_4(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -117,13 +118,13 @@ void room_4_4(int *map)
     build_track(map, 23, 17, 4);
     build_track(map, 25, 19, 4);
     build_track(map, 9, 23, 22);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Строит комнату 4-5 с центральной лестницей через потолок и пол.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_4_5(int *map)
+map_t *room_4_5(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -140,4 +141,4 @@ void room_4_5(int *map)
     map_fill_tiles(map, 34, 6, 1, 1, TILE_WALL);
     map_fill_tiles(map, 0, 9, 19, SCREEN_ROWS - 9, TILE_WALL);
     map_fill_tiles(map, 21, 9, 19, SCREEN_ROWS - 9, TILE_WALL);
-}
+map_t *m = create_map(map); return m; }

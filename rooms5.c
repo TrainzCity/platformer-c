@@ -1,3 +1,4 @@
+#include "engine/engine.h"
 #include "generator.h"
 #include "rooms.h"
 
@@ -55,7 +56,7 @@ static int ceiling[] = { TILE_WALL, TILE_HALF_WALL };
  * @brief Строит комнату 5-1 со ступенчатыми стенами, шипами и участками огня.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_5_1(int *map)
+map_t *room_5_1(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -145,13 +146,13 @@ void room_5_1(int *map)
         map_set_tile(map, y + 1, x, TILE_LAVA_BRICK_1);
         map_set_tile(map, y + 1, x + 1, TILE_LAVA);
     }
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Строит комнату 5-4 с платформой над углублением с лавой.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_5_4(int *map)
+map_t *room_5_4(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -191,13 +192,13 @@ void room_5_4(int *map)
     map_fill_tiles(map, 0, 22, SCREEN_COLS, SCREEN_ROWS - 22, TILE_WALL);
     map_fill_tiles(map, 5, 9, 3, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 32, 9, 3, 1, TILE_HALF_WALL);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Строит комнату 5-6 с тремя ярусами шипов над лавой.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_5_6(int *map)
+map_t *room_5_6(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -236,13 +237,13 @@ void room_5_6(int *map)
     fill_lava(map, 3, 21, 34, 2);
     fill_lava(map, 5, 22, 30, 4);
     fill_lava(map, 8, 23, 24, 2);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Строит комнату 5-7 с центральными лестницами и участками огня внизу.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_5_7(int *map)
+map_t *room_5_7(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -291,13 +292,13 @@ void room_5_7(int *map)
         TILE_LAVA_BRICK_2, TILE_LAVA, TILE_LAVA_BRICK_2, TILE_LAVA_BRICK_3, TILE_LAVA_BRICK_1,
     };
     map_fill_chessorder(map, 23, 23, 14, 1, lava, 5);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Строит комнату 5-8 с боковыми пролётами и двумя участками лавы.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
  */
-void room_5_8(int *map)
+map_t *room_5_8(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -354,4 +355,4 @@ void room_5_8(int *map)
     map_fill_chessorder(map, 24, 22, 13, 1, lava_top, 5);
     map_fill_chessorder(map, 4, 23, 11, 1, lava_bottom, 5);
     map_fill_chessorder(map, 25, 23, 11, 1, lava_bottom, 5);
-}
+map_t *m = create_map(map); return m; }

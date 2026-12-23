@@ -1,10 +1,11 @@
+#include "engine/engine.h"
 #include "generator.h"
 
 /**
  * @brief Создает первый уровень игры
  * @param map Указатель на карту
  */
-void room_1_1(int *map) 
+map_t *room_1_1(int *map) 
 {
     int tiles[] = {TILE_WALL, TILE_HALF_WALL};
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
@@ -27,26 +28,28 @@ void room_1_1(int *map)
     build_track(map, 29, SCREEN_ROWS - 5, 8);
     build_door(map, 1, 0, SCREEN_ROWS - 2);
     build_door(map, SCREEN_COLS - 2, 0, SCREEN_ROWS - 2);
+    map_t *m = create_map(map);
+    return m;
 }
 
 /**
  * @brief Создает первую комнату второго уровеня игры
  * @param map Указатель на карту
  */
-void room_2_1(int *map)
+map_t * room_2_1(int *map)
 {
     int tiles[] = { TILE_HALF_WALL, TILE_WALL };
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_WALL);
     map_fill_tiles(map, 17, 5, SCREEN_COLS - 17, 4, TILE_EMPTY);
     map_fill_chessorder(map, 17, 4, SCREEN_COLS - 17, 1, tiles, 2);
     build_stairs(map, 19, 9, SCREEN_ROWS - 9);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Создает вторую комнату второго уровеня игры
  * @param map Указатель на карту
  */
-void room_2_2(int *map)
+map_t * room_2_2(int *map)
 {
     int fire[] = { TILE_FIRE_4, TILE_FIRE_1, TILE_FIRE_2, TILE_FIRE_3 };
     int lava[] = { TILE_LAVA_BRICK_3, TILE_LAVA_BRICK_1, TILE_LAVA_BRICK_2,
@@ -109,13 +112,16 @@ void room_2_2(int *map)
     build_stairs(map, 19, 9, 8);
     build_stairs(map, 30, 9, 11);
     build_track(map, 16, 17, 8);
+    map_t *m = create_map(map);
+    create_slow_skull(m, 20, 10, 1);
+    return m;
 }
 
 /**
  * @brief Создает третью комнату второго уровеня игры
  * @param map Указатель на карту
  */
-void room_2_3(int *map)
+map_t * room_2_3(int *map)
 {
     int tiles[] = { TILE_WALL, TILE_HALF_WALL };
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
@@ -157,4 +163,4 @@ void room_2_3(int *map)
     build_stairs(map, 20, 9, 5);
     build_stairs(map, 12, 14, 6);
     build_stairs(map, 19, 20, 5);
-}
+map_t *m = create_map(map); return m; }

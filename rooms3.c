@@ -1,3 +1,4 @@
+#include "engine/engine.h"
 #include "generator.h"
 
 /**
@@ -6,7 +7,7 @@
  * @param width Ширина карты
  * @param height Высота карты
  */
-void room_3_1(int *map)
+map_t *room_3_1(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
@@ -16,7 +17,7 @@ void room_3_1(int *map)
 	build_stairs(map, 19, 9, SCREEN_ROWS - 9);
 	map_fill_tiles(map, 21, 9, SCREEN_COLS - 21, 17, TILE_WALL);
 	map_fill_tiles(map, 10, 4, 1, 8, TILE_WALL);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Создает вторую комнату третьего уровеня игры
@@ -24,7 +25,7 @@ void room_3_1(int *map)
  * @param width Ширина карты
  * @param height Высота карты
  */
-void room_3_2(int *map)
+map_t *room_3_2(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -90,7 +91,7 @@ void room_3_2(int *map)
 	build_door(map, 27, 15, 4);
 
 	map_fill_tiles(map, 18, 15, 1, 1, TILE_COL_RIGHT);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Создает третью комнату третьего уровеня игры
@@ -98,7 +99,7 @@ void room_3_2(int *map)
  * @param width Ширина карты
  * @param height Высота карты
  */
-void room_3_3(int *map)
+map_t *room_3_3(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
@@ -107,7 +108,7 @@ void room_3_3(int *map)
 	map_fill_tiles(map, 0, 9, 19, 17, TILE_WALL);
 	build_stairs(map, 19, 9, SCREEN_ROWS - 9);
 	map_fill_tiles(map, 21, 9, SCREEN_COLS - 21, 17, TILE_WALL);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Создает четвертую комнату третьего уровеня игры
@@ -115,7 +116,7 @@ void room_3_3(int *map)
  * @param width Ширина карты
  * @param height Высота карты
  */
-void room_3_4(int *map)
+map_t *room_3_4(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -166,7 +167,7 @@ void room_3_4(int *map)
 	map_fill_chessorder(map, 23, 23, 3, 1, tiles_fire, 2);
 
 	map_fill_tiles(map, 31, 18, 1, 1, TILE_COL_RIGHT);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Создает пятую комнату третьего уровеня игры
@@ -174,7 +175,7 @@ void room_3_4(int *map)
  * @param width Ширина карты
  * @param height Высота карты
  */
-void room_3_5(int *map)
+map_t *room_3_5(int *map)
 {
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
@@ -184,4 +185,4 @@ void room_3_5(int *map)
 	build_stairs(map, 19, 9, SCREEN_ROWS - 9);
 	map_fill_tiles(map, 21, 9, SCREEN_COLS - 21, 17, TILE_WALL);
 	map_fill_tiles(map, 36, 4, 1, 8, TILE_WALL);
-}
+map_t *m = create_map(map); return m; }

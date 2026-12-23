@@ -427,7 +427,7 @@ x увеличивается на константу скорости. Если 
    // создать паука, tx, ty - координаты в тайлах верхнего левого тайла (сделать общий макрос)
    // vx, vy - начальный вектор
    void create_slow_spider(map_t *m, int tx, int ty, int vx, int vy);
-   void create_fast_skull(map_t *m, int tx, int ty, int vx, int vy);
+   void create_fast_spider(map_t *m, int tx, int ty, int vx, int vy);
 
 В вертикальном режиме возможно или лестница закончится вверху, тогда путь влево или вправо в 
 горизонтальном режиме. Или вариант - продолжить путь по лестнице.

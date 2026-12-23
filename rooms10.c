@@ -1,3 +1,4 @@
+#include "engine/engine.h"
 #include "generator.h"
 
 /**
@@ -5,7 +6,7 @@
  *        (синяя комната: три этажа, две лестницы, канат, две двери, огонь внизу)
  * @param map Указатель на карту
  */
-void room_10_9(int *map)
+map_t *room_10_9(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -49,14 +50,14 @@ void room_10_9(int *map)
 
 	build_door(map, 35, 5, 4);
 	build_door(map, 35, 10, 4);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Создает десятую комнату десятого уровня игры
  *        (синяя комната: перевернутая пирамида, уступы по бокам, огонь внизу)
  * @param map Указатель на карту
  */
-void room_10_10(int *map)
+map_t *room_10_10(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -94,14 +95,14 @@ void room_10_10(int *map)
 	map_fill_chessorder(map, 29, 22, 11, 1, tiles_fire, 2);
 	map_fill_chessorder(map, 28, 23, 12, 1, tiles_fire, 2);
 	map_fill_chessorder(map, 27, 24, 13, 1, tiles_fire, 2);
-}
+map_t *m = create_map(map); return m; }
 
 /**
  * @brief Создает семнадцатую комнату десятого уровня игры
  *        (зеленая комната: лестница сверху, коридор, мост над огненной ямой)
  * @param map Указатель на карту
  */
-void room_10_17(int *map)
+map_t *room_10_17(int *map)
 {
 	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
@@ -126,4 +127,4 @@ void room_10_17(int *map)
 	map_fill_chessorder(map, 14, 20, 1, 1, tiles_fire, 2);
 
 	build_stairs(map, 19, 0, 9);
-}
+map_t *m = create_map(map); return m; }

@@ -53,3 +53,7 @@ enum {
 };
 
 #define SKULL_SPEED 2 // Скорость черепа в состояниях
+
+#define TILE_SIZE 32 
+#define MAX_FLOOR 10
+#define MAX_ROOM 20
