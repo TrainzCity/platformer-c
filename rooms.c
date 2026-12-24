@@ -1,5 +1,6 @@
 #include "engine/engine.h"
 #include "generator.h"
+#include "skull.h"
 
 /**
  * @brief Создает первый уровень игры
