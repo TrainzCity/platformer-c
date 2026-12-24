@@ -71,7 +71,7 @@ void skull_stand_first(object_t *obj)
 void change_map(map_t *old, map_t *cur)
 {
     char buf[30];
-    int floor = skull_obj->pos.y / (SCREEN_ROWS * TILE_SIZE) + 1;
+    int floor = player_obj->pos.y / (SCREEN_ROWS * TILE_SIZE) + 1;
 
     printf("map changed, floor %d\n", floor);
     sprintf(buf, "images/atlas%d.png", floor);
@@ -109,20 +109,34 @@ void set_cur_screen()
  */
 void key_pressed(char key)
 {
+    int airborne = player_obj->current_state == PLAYER_JUMP_LEFT ||
+                   player_obj->current_state == PLAYER_JUMP_RIGHT;
     if (key == 'a') {
 	object_set_state(skull_obj, SKULL_LEFT);
-	object_set_state(player_obj, PLAYER_WALK_LEFT);
+	if (!airborne) {
+	    player_obj->v.x = -4;
+	    object_set_state(player_obj, PLAYER_WALK_LEFT);
+	}
     } else if (key == 'd') {
 	object_set_state(skull_obj, SKULL_RIGHT);
-	object_set_state(player_obj, PLAYER_WALK_RIGHT);
+	if (!airborne) {
+	    player_obj->v.x = 4;
+	    object_set_state(player_obj, PLAYER_WALK_RIGHT);
+	}
     } else if (key == 'w') {
 	object_set_state(skull_obj, SKULL_STAND);
 	set_velocity(skull_obj, vec3_create(0, -SKULL_SPEED, 0));
-	object_set_state(player_obj, PLAYER_LADDER);
+	if (!airborne) {
+	    player_obj->v.x = 0;
+	    object_set_state(player_obj, PLAYER_LADDER);
+	}
     } else if (key == 's') {
 	object_set_state(skull_obj, SKULL_STAND);
 	set_velocity(skull_obj, vec3_create(0, SKULL_SPEED, 0));
-	object_set_state(player_obj, PLAYER_ROPE);
+	if (!airborne) {
+	    player_obj->v.x = 0;
+	    object_set_state(player_obj, PLAYER_ROPE);
+	}
     } else if (key == 'i') {
 	cur_floor--;
 	set_cur_screen();
@@ -136,15 +150,12 @@ void key_pressed(char key)
 	cur_room++;
 	set_cur_screen();
     } else if (key == ' ') {
-	if (skull_obj->v.x > 0)
-	    object_set_state(player_obj, PLAYER_JUMP_RIGHT);
-	else
-	    object_set_state(player_obj, PLAYER_JUMP_LEFT);
-    } else if (key == 'f')
+	player_start_jump(player_obj);
+    } else if (!airborne && key == 'f')
 	object_set_state(player_obj, PLAYER_FIRE);
-    else if (key == 'e')
+    else if (!airborne && key == 'e')
 	object_set_state(player_obj, PLAYER_ENEMY);
-    else if (key == 'p')
+    else if (!airborne && key == 'p')
 	object_set_state(player_obj, PLAYER_SPLAT);
         else if (key == '=' || key == '+') {
 	add_life();
@@ -162,6 +173,11 @@ void key_pressed(char key)
  */
 void key_released(char key)
 {
+    if ((key == 'a' && player_obj->current_state == PLAYER_WALK_LEFT) ||
+        (key == 'd' && player_obj->current_state == PLAYER_WALK_RIGHT)) {
+        player_obj->v.x = 0;
+        object_set_state(player_obj, key == 'a' ? PLAYER_STAND_LEFT : PLAYER_STAND_RIGHT);
+    }
     object_set_state(skull_obj, SKULL_STAND);
     set_velocity(skull_obj, vec3_create(0, 0, 0));
 }
@@ -170,7 +186,7 @@ void init_all_rooms()
 {
     int tiles[SCREEN_ROWS * SCREEN_COLS];
     map_func f;
-    world_init(MAX_ROOM, MAX_FLOOR);
+    world_init(MAX_FLOOR, MAX_ROOM);
     set_map_size(SCREEN_COLS, SCREEN_ROWS);
     for (int floor = 0; floor < MAX_FLOOR; floor++)
 	for (int room = 0; room < MAX_ROOM; room++) {
@@ -201,7 +217,7 @@ int main(int argc, char *argv[])
     printf("lives: %d\n", lives_count());
     // объект с начальным состоянием (позиция, скорость, ускорение, id состояния)
     skull_obj = create_object(SKULL_ID, vec3_create(640, 480, 1), SKULL_STAND);
-    player_obj = create_object(PLAYER_ID, vec3_create(140, 140, 1), PLAYER_STAND_RIGHT);
+    player_obj = create_object(PLAYER_ID, vec3_create(6 * TILE_SIZE, 20 * TILE_SIZE - 80, 1), PLAYER_STAND_RIGHT);
     ADD_OBJECT(SNAKE_ID, SNAKE_LEFT, 760, 520);
     ADD_OBJECT(BLUE_KEY_ID, ITEM_BLUE_KEY, 100, 200);
     ADD_OBJECT(RED_KEY_ID, ITEM_RED_KEY, 200, 200);
@@ -211,6 +227,7 @@ int main(int argc, char *argv[])
     ADD_OBJECT(AMULET_ID, ITEM_AMULET, 600, 200);
 
     init_all_rooms();
+    add_object(player_obj);
     add_object(skull_obj);
     object_t *spider = create_object(SPIDER_ID, vec3_create(840, 140, 1), SPIDER_HORIZ);
     set_velocity(spider, vec3_create(0, SKULL_SPEED, 0));
@@ -218,7 +235,7 @@ int main(int argc, char *argv[])
     set_key_down(key_pressed);
     set_key_up(key_released);
     set_onchange_map(change_map);
-    set_player_object(skull_obj);
+    set_player_object(player_obj);
     engine_run();
     return 0;
 }

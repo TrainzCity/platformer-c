@@ -17,4 +17,11 @@ tags:
 	etags *.c *.h engine/*.c engine/*.h engine/audio/*.c engine/audio/*.h
 
 clean:
-	rm *.o engine/*.o engine/audio/*.o
+	$(RM) *.o engine/*.o engine/audio/*.o tests/player.out
+
+.PHONY: test player
+test: player
+
+player:
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG player.c tests/player.c -o tests/player.out
+	./tests/player.out
